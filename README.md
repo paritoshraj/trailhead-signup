@@ -7,6 +7,12 @@ It's a preview: no account is created and nothing is sent to a server.
 - `npm run dev` starts the app locally.
 - `npm run lint`, `npm test` and `npm run build` are the checks CI runs.
 
+## Publishing
+
+Every push to `main` that passes CI is published to https://paritoshraj.github.io/trailhead-signup/
+by the `deploy` job in `.github/workflows/ci.yml`. The repository's Pages source must be set to
+"GitHub Actions" under Settings > Pages.
+
 ## Structure
 
 - `src/screens/` has one folder per screen. `registry.ts` maps each screen to its route.
