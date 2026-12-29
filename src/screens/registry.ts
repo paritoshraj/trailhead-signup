@@ -1,12 +1,14 @@
 import type { ComponentType } from 'react'
+import { SignupScreen } from './signup/SignupScreen'
 
 export interface Screen {
-  /** Node id of the Figma frame this screen implements, e.g. "12:34". */
-  figmaNodeId: string
-  name: string
+  /** Where the screen is defined in the Figma Make file. */
+  figmaSource: string
   path: string
   component: ComponentType
 }
 
 /** One entry per Figma screen. Routes are generated from this list. */
-export const screens: Screen[] = []
+export const screens: Screen[] = [
+  { figmaSource: 'src/App.tsx', path: '/', component: SignupScreen },
+]

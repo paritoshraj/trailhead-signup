@@ -5,8 +5,8 @@ import { screens, type Screen } from './screens/registry'
 export default function App({ routes = screens }: { routes?: Screen[] }) {
   return (
     <Routes>
-      {routes.map(({ figmaNodeId, path, component: Component }) => (
-        <Route key={figmaNodeId} path={path} element={<Component />} />
+      {routes.map(({ path, component: Component }) => (
+        <Route key={path} path={path} element={<Component />} />
       ))}
       <Route path="*" element={<NotFound />} />
     </Routes>

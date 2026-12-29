@@ -1,13 +1,21 @@
-# Figma React app
+# Trailhead sign-up
 
-A React and TypeScript app built from a Figma design.
+The Trailhead sign-up flow, built with React, TypeScript and Tailwind CSS from the Figma Make file
+"Effortless Signup Flow".
+It's a preview: no account is created and nothing is sent to a server.
 
 - `npm run dev` starts the app locally.
 - `npm run lint`, `npm test` and `npm run build` are the checks CI runs.
 
 ## Structure
 
-- `src/screens/` has one folder per Figma screen. `registry.ts` maps each Figma frame to its route.
+- `src/screens/` has one folder per screen. `registry.ts` maps each screen to its route.
+- `src/screens/signup/` is the sign-up flow: details, password, preferences and the finished page.
 - `src/components/` holds components shared between screens.
-- `src/styles/tokens.css` holds the design's colors, fonts and spacing.
-- `src/assets/` holds images and icons exported from Figma.
+- `public/images/` holds the photos exported from Figma.
+- `design/figma-make/` is a copy of the Figma source this version was built from.
+
+## Syncing with Figma
+
+A weekly check reads the Figma Make file and compares it with `design/figma-make/`. When they
+differ, the same change is made in `src/`, and the copy is updated in the same commit.

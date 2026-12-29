@@ -4,32 +4,26 @@ import { describe, expect, it } from 'vitest'
 import App from './App'
 import { screens } from './screens/registry'
 
+function renderAt(path: string) {
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  )
+}
+
 describe('App', () => {
-  it('renders the screen registered for a path', () => {
-    const routes = [
-      { figmaNodeId: '1:1', name: 'Sample', path: '/sample', component: () => <h1>Sample</h1> },
-    ]
-    render(
-      <MemoryRouter initialEntries={['/sample']}>
-        <App routes={routes} />
-      </MemoryRouter>,
-    )
-    expect(screen.getByRole('heading', { name: 'Sample' })).toBeInTheDocument()
+  it('shows the sign-up screen at the root', () => {
+    renderAt('/')
+    expect(screen.getByRole('heading', { name: 'Create your account' })).toBeInTheDocument()
   })
 
   it('shows the not found page for an unknown path', () => {
-    render(
-      <MemoryRouter initialEntries={['/missing']}>
-        <App />
-      </MemoryRouter>,
-    )
+    renderAt('/missing')
     expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
   })
-})
 
-describe('screen registry', () => {
-  it('has no duplicate Figma frames or paths', () => {
-    expect(new Set(screens.map((s) => s.figmaNodeId)).size).toBe(screens.length)
+  it('has no duplicate paths', () => {
     expect(new Set(screens.map((s) => s.path)).size).toBe(screens.length)
   })
 })

@@ -1,0 +1,3 @@
+export const fieldStyle = 'h-[50px] w-full rounded-[10px] border border-[#dce1d7] bg-[#fdfdfa] px-3.5 text-[15px] text-[#243128] placeholder:text-[#626b60] hover:border-[#a0ad9b] focus:border-[#3e5a3f] focus:outline-[#3e5a3f]'
+export const primaryStyle = 'flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-[10px] bg-[#284733] px-4 py-2 text-[15px] font-bold text-white transition-colors hover:bg-[#1c3525]'
+export const linkStyle = 'inline-flex min-h-11 cursor-pointer items-center font-bold text-[#2d4b35] underline decoration-[#879d87] underline-offset-4 hover:decoration-current'
