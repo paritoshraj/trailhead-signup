@@ -5,7 +5,7 @@ export const stories = [
 ]
 
 export const steps = [
-  { label: 'Your details', title: 'Create your account', description: 'Your next adventure starts here.' },
+  { label: 'Your details', title: 'Create My account', description: 'Your next adventure starts here.' },
   { label: 'Security', title: 'Set your password', description: 'Choose a password to keep your account secure.' },
   { label: 'Preferences', title: 'Make it yours', description: 'What kinds of places would you like to explore?' },
 ]

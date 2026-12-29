@@ -15,7 +15,7 @@ function renderAt(path: string) {
 describe('App', () => {
   it('shows the sign-up screen at the root', () => {
     renderAt('/')
-    expect(screen.getByRole('heading', { name: 'Create your account' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Create My account' })).toBeInTheDocument()
   })
 
   it('shows the not found page for an unknown path', () => {

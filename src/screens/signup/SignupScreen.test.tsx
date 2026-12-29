@@ -28,13 +28,13 @@ describe('SignupScreen', () => {
     expect(heading('Ready to explore, Alex.')).toBeInTheDocument()
     expect(screen.getByText('Your interests: Quiet getaways.')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Back to the start' }))
-    expect(heading('Create your account')).toBeInTheDocument()
+    expect(heading('Create My account')).toBeInTheDocument()
     expect(screen.getByLabelText('Full name')).toHaveValue('')
   })
 
   it('does not continue without the required details', async () => {
     await user.click(screen.getByRole('button', { name: 'Continue' }))
-    expect(heading('Create your account')).toBeInTheDocument()
+    expect(heading('Create My account')).toBeInTheDocument()
   })
 
   it('shows and hides the password, and goes back', async () => {
@@ -52,6 +52,6 @@ describe('SignupScreen', () => {
     await user.click(screen.getByRole('button', { name: 'Preview with Google' }))
     expect(heading('Make it yours')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Back' }))
-    expect(heading('Create your account')).toBeInTheDocument()
+    expect(heading('Create My account')).toBeInTheDocument()
   })
 })
